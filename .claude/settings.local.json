@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh repo:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(claude plugin:*)",
+      "mcp__Claude_Preview__preview_start",
+      "mcp__c45d07e8-c274-4b58-92a9-bc90b75e1b2a__netlify-deploy-services-updater",
+      "Bash(npx netlify:*)",
+      "Bash(netlify status:*)",
+      "Bash(netlify sites:create --name kelifornia-hair)",
+      "Bash(netlify deploy:*)",
+      "Bash(netlify domains:add keliforniahair.com)",
+      "Bash(netlify api:*)",
+      "Bash(nslookup -type=NS keliforniahair.com)",
+      "Bash(nslookup keliforniahair.com)",
+      "WebFetch(domain:jt-hairsalon.com)",
+      "WebFetch(domain:mikibeautystudio.com)",
+      "WebSearch",
+      "WebFetch(domain:www.vagaro.com)",
+      "WebFetch(domain:www.yelp.com)",
+      "WebFetch(domain:www.google.com)",
+      "Bash(python -c \"from PIL import Image; print\\('Pillow OK'\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" -L \"https://www.vagaro.com/kelifornia-hair/book-now\")",
+      "Bash(gh auth:*)",
+      "Bash(git --version)",
+      "Bash(python upload_server.py)",
+      "Bash(curl -s http://127.0.0.1:8765/)",
+      "Bash(cp \"/c/Users/adria/OneDrive/Documents/Pictures/kh_photo_2.jpg\" \"/c/Users/adria/project 2 kelifornia/assets/gallery/gallery-1.jpg\")",
+      "Bash(cp \"/c/Users/adria/OneDrive/Documents/Pictures/kh_photo_3.jpg\" \"/c/Users/adria/project 2 kelifornia/assets/gallery/gallery-2.jpg\")",
+      "Bash(cp \"/c/Users/adria/OneDrive/Documents/Pictures/kh_photo_4.jpg\" \"/c/Users/adria/project 2 kelifornia/assets/gallery/gallery-3.jpg\")",
+      "Bash(cp \"/c/Users/adria/OneDrive/Documents/Pictures/kh_photo_5.jpg\" \"/c/Users/adria/project 2 kelifornia/assets/gallery/gallery-4.jpg\")",
+      "Bash(cp \"/c/Users/adria/OneDrive/Documents/Pictures/kh_photo_6.jpg\" \"/c/Users/adria/project 2 kelifornia/assets/gallery/gallery-5.jpg\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://kelifornia-hair.netlify.app/assets/gallery/gallery-1.jpg\")",
+      "Bash(git config:*)",
+      "Bash(nslookup kelifornia-hair.com)",
+      "Bash(curl -s -o /dev/null -w \"HTTP: %{http_code}\\\\n\" -L --max-time 10 \"https://kelifornia-hair.com\")",
+      "Bash(wait)",
+      "WebFetch(domain:kelifornia-hair.com)"
+    ]
+  }
+}
