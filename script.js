@@ -39,6 +39,28 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   reveals.forEach(el => observer.observe(el));
 
+  // -- Opportunities form --
+  const oppForm = document.getElementById('oppForm');
+  if (oppForm) {
+    oppForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const subject = encodeURIComponent('Station Rental Inquiry — Kelifornia Hair');
+      const body = encodeURIComponent(
+        'Hi Kelifornia Hair,\n\nI am interested in renting a station.\n\n' +
+        'Name: ' + f.oppFname.value + ' ' + f.oppLname.value + '\n' +
+        'Phone: ' + f.oppPhone.value + '\n' +
+        'Email: ' + f.oppEmail.value + '\n' +
+        'License #: ' + (f.oppLicense.value || 'N/A') + '\n\n' +
+        (f.oppMessage.value || '') + '\n\nThank you!'
+      );
+      window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
+      oppForm.style.display = 'none';
+      const confirm = document.getElementById('oppConfirm');
+      if (confirm) { confirm.hidden = false; }
+    });
+  }
+
   // -- Testimonial Carousel --
   const carousel = document.querySelector('[data-carousel]');
   if (carousel) {

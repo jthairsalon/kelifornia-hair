@@ -565,6 +565,178 @@ a { color: inherit; text-decoration: none; transition: color 0.3s ease; }
   border-color: var(--ocean);
 }
 
+/* ---------- Opportunities / Station Rental ---------- */
+.opportunities {
+  background: var(--sand);
+}
+
+.opp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.opp-text .lead {
+  margin: 18px 0 32px;
+  max-width: 520px;
+}
+
+.opp-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.opp-perk {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.opp-perk-num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold);
+  font-style: italic;
+  line-height: 1;
+  min-width: 40px;
+  padding-top: 2px;
+}
+
+.opp-perk-body {
+  flex: 1;
+}
+
+.opp-perk-title {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.opp-perk-desc {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.opp-form-wrap {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 42px 38px;
+  box-shadow: 0 24px 60px -30px rgba(74, 55, 40, 0.18);
+}
+
+.opp-form-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.opp-form-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 18px;
+}
+
+.form-group { display: flex; flex-direction: column; }
+.form-group.full { grid-column: 1 / -1; }
+
+.form-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.form-input,
+.form-textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--sand-light);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  transition: border-color 0.25s ease, background 0.25s ease;
+  width: 100%;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: var(--white);
+}
+
+.form-textarea {
+  min-height: 110px;
+  resize: vertical;
+  font-family: var(--font-body);
+}
+
+.form-actions {
+  margin-top: 24px;
+}
+
+.form-submit { width: 100%; cursor: pointer; }
+
+.opp-confirm {
+  text-align: center;
+  padding: 36px 0 12px;
+}
+
+.opp-confirm .check {
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  color: var(--gold);
+}
+
+.opp-confirm .check svg { width: 24px; height: 24px; }
+
+.opp-confirm h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.opp-confirm p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .opp-grid { grid-template-columns: 1fr; gap: 48px; }
+  .opp-form-wrap { padding: 32px 24px; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
 /* ---------- Experience / Ritual ---------- */
 .experience {
   background: linear-gradient(135deg, #FFEAD0 0%, #FFD4B8 30%, #FFC0A8 60%, #FFB5C2 100%);
