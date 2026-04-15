@@ -333,7 +333,9 @@
           <div class="opp-form-title">Inquire About a Station</div>
           <p class="opp-form-sub">Fill out the form below and we&rsquo;ll be in touch within 1&ndash;2 business days.</p>
 
-          <form id="oppForm">
+          <form id="oppForm" name="opportunities" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?success=1">
+            <input type="hidden" name="form-name" value="opportunities">
+            <p class="hidden-honey" aria-hidden="true" style="position:absolute;left:-5000px;"><label>Don&rsquo;t fill this out: <input name="bot-field"></label></p>
             <div class="form-grid">
               <div class="form-group">
                 <label class="form-label" for="oppFname">First Name *</label>

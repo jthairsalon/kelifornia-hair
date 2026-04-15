@@ -39,25 +39,46 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   reveals.forEach(el => observer.observe(el));
 
-  // -- Opportunities form --
+  // -- Opportunities form (Netlify Forms) --
   const oppForm = document.getElementById('oppForm');
   if (oppForm) {
+    const encode = (data) =>
+      Object.keys(data)
+        .map(k => encodeURIComponent(k) + '=' + encodeURIComponent(data[k]))
+        .join('&');
+
     oppForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const f = e.target;
-      const subject = encodeURIComponent('Station Rental Inquiry — Kelifornia Hair');
-      const body = encodeURIComponent(
-        'Hi Kelifornia Hair,\n\nI am interested in renting a station.\n\n' +
-        'Name: ' + f.oppFname.value + ' ' + f.oppLname.value + '\n' +
-        'Phone: ' + f.oppPhone.value + '\n' +
-        'Email: ' + f.oppEmail.value + '\n' +
-        'License #: ' + (f.oppLicense.value || 'N/A') + '\n\n' +
-        (f.oppMessage.value || '') + '\n\nThank you!'
-      );
-      window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
-      oppForm.style.display = 'none';
-      const confirm = document.getElementById('oppConfirm');
-      if (confirm) { confirm.hidden = false; }
+      const submitBtn = f.querySelector('.form-submit');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+
+      const payload = {
+        'form-name': 'opportunities',
+        'bot-field': f['bot-field'] ? f['bot-field'].value : '',
+        oppFname: f.oppFname.value,
+        oppLname: f.oppLname.value,
+        oppPhone: f.oppPhone.value,
+        oppEmail: f.oppEmail.value,
+        oppLicense: f.oppLicense.value,
+        oppMessage: f.oppMessage.value
+      };
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encode(payload)
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error('Network response was not ok');
+          oppForm.style.display = 'none';
+          const confirm = document.getElementById('oppConfirm');
+          if (confirm) { confirm.hidden = false; }
+        })
+        .catch(() => {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Inquiry'; }
+          alert('Sorry, there was an issue sending your inquiry. Please try again or email us directly at keliforniahair@gmail.com.');
+        });
     });
   }
 
