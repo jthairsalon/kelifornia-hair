@@ -429,15 +429,26 @@ a { color: inherit; text-decoration: none; transition: color 0.3s ease; }
 
 .about-quote {
   border-left: 3px solid var(--gold);
-  padding: 16px 0 16px 24px;
   margin: 28px 0;
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.18rem;
   color: var(--text);
   background: var(--sand-light);
-  padding: 20px 24px;
+  padding: 24px 28px;
   border-radius: 0 8px 8px 0;
+  line-height: 1.55;
+}
+.about-quote p { margin: 0 0 14px; }
+.about-quote cite {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
 }
 
 .about-stats {
