@@ -38,7 +38,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
       <a class="nav-logo" href="#home">Kelifornia Hair</a>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
       <nav id="mainNav" class="site-nav">
@@ -336,7 +336,7 @@
 
           <form id="oppForm" name="opportunities" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?success=1">
             <input type="hidden" name="form-name" value="opportunities">
-            <p class="hidden-honey" aria-hidden="true" style="position:absolute;left:-5000px;"><label>Don&rsquo;t fill this out: <input name="bot-field"></label></p>
+            <p class="hidden-honey" aria-hidden="true" style="position:absolute;left:-5000px;"><label>Don&rsquo;t fill this out: <input name="bot-field" tabindex="-1"></label></p>
             <div class="form-grid">
               <div class="form-group">
                 <label class="form-label" for="oppFname">First Name *</label>
